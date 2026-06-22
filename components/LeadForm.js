@@ -125,10 +125,10 @@ export default function LeadForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col">
-      <h2 className="text-[34px] font-extrabold leading-tight tracking-[-0.5px] text-ink">
+      <h2 className="text-[24px] font-extrabold leading-tight tracking-[-0.5px] text-ink">
         Request a Demo
       </h2>
-      <p className="mt-3 mb-7 text-[16px] leading-snug text-gray-text">
+      <p className="mt-1.5 mb-5 text-[14px] leading-snug text-gray-text">
         Get a live demo and your questions answered with one of our product
         experts.
       </p>
@@ -148,7 +148,7 @@ export default function LeadForm() {
 
       {showDetails && (
         <div className="field-reveal flex flex-col">
-          <div className="grid grid-cols-1 gap-x-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
             <Field label="First name" required error={showError("firstName")}>
               <input
                 name="firstName"
@@ -222,7 +222,7 @@ export default function LeadForm() {
         </div>
       )}
 
-      <p className="mb-5 mt-1 text-[15px] leading-snug text-ink">
+      <p className="mb-4 mt-1 text-[13px] leading-snug text-ink">
         By continuing, you agree to our{" "}
         <a
           href="https://www.quartzy.com/terms"
@@ -254,7 +254,7 @@ export default function LeadForm() {
         <button
           type="submit"
           disabled={!canSubmit}
-          className="rounded-md bg-brand px-10 py-3 text-[16px] font-bold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-md bg-brand px-8 py-2.5 text-[15px] font-bold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {submitting ? "Submitting…" : isEdu ? "Continue with SSO" : "Submit"}
         </button>
@@ -265,8 +265,8 @@ export default function LeadForm() {
 
 function Field({ label, required, error, children }) {
   return (
-    <label className="mb-4 block">
-      <span className="mb-1.5 block text-[15px] font-bold text-ink">
+    <label className="mb-3 block">
+      <span className="mb-1 block text-[13px] font-bold text-ink">
         {label}
         {required && <span className="text-brand">*</span>}
       </span>
@@ -282,7 +282,7 @@ function Field({ label, required, error, children }) {
 
 function inputClass(hasError) {
   return [
-    "w-full rounded-md border bg-field px-4 py-3 text-[15px] text-ink outline-none transition",
+    "w-full rounded-md border bg-field px-3.5 py-2.5 text-[14px] text-ink outline-none transition",
     "placeholder:text-gray-text/50",
     hasError
       ? "border-red-400 focus:border-red-500"
