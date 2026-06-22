@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quartzy — The all-in-one platform for the best run labs</title>
+<style>
+  :root{
+    --orange:#F15A29;
+    --ink:#1A1A1A;
+    --gray-text:#4A4A4A;
+    --bg:#F2F2F2;
+    --field:#EFEFEF;
+    --white:#FFFFFF;
+    --link:#2E8BC0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--link);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--bg);
+    padding:70px 6% 120px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    max-width:1500px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+
+  /* left column */
+  .logo{
+    color:var(--orange);
+    font-weight:800;
+    font-size:34px;
+    letter-spacing:6px;
+  }
+  .rule{
+    width:46px;height:4px;background:var(--orange);
+    margin:26px 0 30px;
+  }
+  .eyebrow{
+    color:var(--orange);
+    font-weight:700;
+    letter-spacing:2px;
+    font-size:14px;
+    margin-bottom:22px;
+  }
+  .headline{
+    font-size:62px;
+    font-weight:800;
+    line-height:1.05;
+    letter-spacing:-1px;
+    margin-bottom:48px;
+    max-width:620px;
+  }
+  .feature{display:flex;gap:18px;margin-bottom:30px;max-width:640px;}
+  .check{
+    flex:0 0 26px;height:26px;border-radius:50%;
+    border:2px solid var(--orange);
+    display:flex;align-items:center;justify-content:center;
+    margin-top:2px;
+  }
+  .check svg{width:14px;height:14px;}
+  .feature h3{font-size:21px;font-weight:800;margin-bottom:8px;}
+  .feature p{color:var(--gray-text);font-size:17px;line-height:1.5;}
+
+  /* right column — form placeholder */
+  .form-deco{
+    position:absolute;
+    top:30px;right:5%;
+    width:520px;height:520px;
+    background:#E9E9E9;
+    border-radius:50%;
+    z-index:0;
+  }
+  .form-card{
+    position:relative;
+    z-index:1;
+    background:var(--white);
+    border-radius:10px;
+    box-shadow:0 24px 60px rgba(0,0,0,.10);
+    padding:46px 44px;
+    min-height:760px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .form-placeholder{
+    border:2px dashed #D0D0D0;
+    border-radius:8px;
+    width:100%;
+    height:100%;
+    min-height:660px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#9A9A9A;
+    gap:10px;
+  }
+  .form-placeholder strong{font-size:18px;color:#7A7A7A;}
+  .form-placeholder span{font-size:14px;}
+
+  /* ---------- TRUST ---------- */
+  .trust{
+    background:var(--white);
+    padding:90px 6% 100px;
+  }
+  .trust-grid{
+    max-width:1500px;margin:0 auto;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start;
+  }
+  .trust h2{font-size:38px;font-weight:800;margin-bottom:50px;}
+  .logos{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:44px 30px;
+    align-items:center;
+  }
+  .logos .lg{
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:#555;font-size:15px;text-align:center;
+    min-height:48px;
+  }
+  .logos .lg small{display:block;font-weight:400;font-size:10px;letter-spacing:1px;color:#888;}
+
+  /* testimonial */
+  .quote-card{
+    background:var(--bg);
+    border-radius:10px;
+    padding:42px 40px;
+  }
+  .quote-head{display:flex;gap:18px;align-items:center;margin-bottom:26px;}
+  .avatar{
+    width:54px;height:54px;border-radius:50%;
+    background:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    color:#6B4E9E;font-size:24px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+  }
+  .quote-head h4{font-size:18px;font-weight:800;}
+  .quote-head p{color:var(--gray-text);font-size:15px;margin-top:2px;}
+  .quote-body{
+    font-size:24px;font-style:italic;line-height:1.4;color:#2A2A2A;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:1024px){
+    .hero-grid,.trust-grid{grid-template-columns:1fr;gap:50px;}
+    .form-deco{display:none;}
+    .headline{font-size:46px;}
+    .logos{grid-template-columns:repeat(3,1fr);}
+  }
+  @media(max-width:560px){
+    .hero{padding:50px 6% 70px;}
+    .headline{font-size:36px;}
+    .logos{grid-template-columns:repeat(2,1fr);}
+    .quote-body{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="form-deco"></div>
+    <div class="hero-grid">
+
+      <!-- LEFT -->
+      <div class="hero-left">
+        <div class="logo">QUARTZY</div>
+        <div class="rule"></div>
+        <div class="eyebrow">THE PLATFORM</div>
+        <h1 class="headline">The all-in-one platform for the best run labs</h1>
+
+        <div class="feature">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#F15A29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <h3>Streamlined Lab Operations</h3>
+            <p>Streamline and centralize your lab operations with Quartzy's intuitive all-in-one platform, reducing administrative tasks and increasing efficiency.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#F15A29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <h3>Enhanced Collaboration</h3>
+            <p>Foster seamless collaboration among lab members with Quartzy's shared workspace, facilitating communication, sample tracking, and project management.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#F15A29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <h3>Simplified Procurement</h3>
+            <p>Simplify procurement processes with Quartzy's integrated marketplace, allowing easily ordering, tracking, and management of lab supplies and inventory.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — form placeholder -->
+      <div class="form-card">
+        <div class="form-placeholder">
+          <strong>Form goes here</strong>
+          <span>Drop your custom form into this card</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="trust-grid">
+      <div>
+        <h2>Trusted by 10,000+ organizations</h2>
+        <div class="logos">
+          <div class="lg">Stanford<small>MEDICINE</small></div>
+          <div class="lg">Plexium</div>
+          <div class="lg">UNIVERSITY<small>OF VIRGINIA</small></div>
+          <div class="lg">CORVUS<small>PHARMACEUTICALS</small></div>
+          <div class="lg">ALKAHEST</div>
+          <div class="lg">epic sciences<small>THE POWER OF CLARITY</small></div>
+          <div class="lg">CAPSIDA<small>BIOTHERAPEUTICS</small></div>
+          <div class="lg">XERION<small>ADVANCED BATTERY CORP</small></div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-head">
+          <div class="avatar">&#9794;</div>
+          <div>
+            <h4>Holland Pritchett</h4>
+            <p>Lab Operations Manager, BIOMILQ</p>
+          </div>
+        </div>
+        <div class="quote-body">"The subscription essentially pays for itself with how much we've saved on ordering lab supplies!"</div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

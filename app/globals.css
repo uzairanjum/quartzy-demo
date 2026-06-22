@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #f15a29;
+  --color-ink: #1a1a1a;
+  --color-gray-text: #4a4a4a;
+  --color-page: #f2f2f2;
+  --color-field: #efefef;
+  --color-link: #2e8bc0;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans);
+}
+
+/* Smooth reveal for the progressive form fields */
+@keyframes field-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.field-reveal {
+  animation: field-reveal 0.28s ease both;
+}
