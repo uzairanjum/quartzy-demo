@@ -100,7 +100,7 @@ export async function POST(request) {
 
   const calendlyBase =
     process.env.CALENDLY_URL ||
-    "https://calendly.com/rajpoot-waryah/book-a-meeting";
+    "https://calendly.com/rajpoot-waryah/discovery-call";
   const redirectUrl = buildCalendlyUrl(calendlyBase, lead);
 
   console.log("[lead] standard submission:", email, lead.organization);
